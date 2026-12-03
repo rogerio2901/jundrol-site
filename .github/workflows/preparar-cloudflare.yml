@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ghostscript
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ghostscript qpdf
       - name: Build igual ao do Cloudflare
         run: |
           npm install --no-save --no-audit --no-fund three@0.160.0 pdfjs-dist@5.4.624 tesseract.js@6.0.1 @tesseract.js-data/por@1.0.0 @tesseract.js-data/eng@1.0.0
@@ -24,7 +24,13 @@ jobs:
           for f in dist/assets/catalogos/*.pdf; do
             s=$(stat -c %s "$f")
             if [ "$s" -gt 26214400 ]; then
-              gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/ebook -dColorImageResolution=200 -dGrayImageResolution=200 -dMonoImageResolution=600 -sOutputFile="/tmp/cf/$(basename "$f")" "$f"
+              o="/tmp/cf/$(basename "$f")"
+              # Primeiro sem perda (qpdf). Se ainda passar de 25 MiB, reduz as imagens com o ghostscript.
+              qpdf --object-streams=generate --compress-streams=y --recompress-flate --compression-level=9 "$f" "$o"
+              if [ "$(stat -c %s "$o")" -gt 26000000 ]; then
+                gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/ebook -dColorImageResolution=200 -dGrayImageResolution=200 -dMonoImageResolution=600 -sOutputFile=/tmp/gs.pdf "$f"
+                qpdf --object-streams=generate --compress-streams=y --recompress-flate --compression-level=9 /tmp/gs.pdf "$o"
+              fi
               ls -l "$f" "/tmp/cf/$(basename "$f")"
             fi
           done
