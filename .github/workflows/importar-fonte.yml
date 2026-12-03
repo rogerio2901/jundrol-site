@@ -1,0 +1,34 @@
+name: importar-fonte
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/importar-fonte.yml"]
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar fonte do deploy de produção
+        run: |
+          set -eu
+          BASE=https://jundrol-rolamentos-15052o73v-guilhermehass175-7229s-projects.vercel.app
+          curl -fsSL "$BASE/manifest.txt" -o /tmp/manifest.txt
+          n=0
+          while read -r sha path; do
+            p="${path#./}"
+            case "$p" in .vercel/*|vercel.json) continue;; esac
+            mkdir -p "$(dirname "$p")"
+            curl -fsSL --retry 4 "$BASE/fonte/$p" -o "$p"
+            echo "$sha  $p" | sha1sum -c --quiet
+            n=$((n+1))
+          done < /tmp/manifest.txt
+          echo "baixados e conferidos: $n"
+          git rm -q --cached .github/workflows/importar-fonte.yml
+          rm .github/workflows/importar-fonte.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Código do site Jund-Rol (produção dpl_CJk8, 2026-11-30)"
+          git push

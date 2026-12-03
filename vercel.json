@@ -1,0 +1,66 @@
+{
+  "buildCommand": "sh build.sh",
+  "installCommand": "npm install --no-save --no-audit --no-fund three@0.160.0 pdfjs-dist@5.4.624 tesseract.js@6.0.1 @tesseract.js-data/por@1.0.0 @tesseract.js-data/eng@1.0.0",
+  "outputDirectory": "dist",
+  "framework": null,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jundrol-rolamentos.vercel.app"
+        }
+      ],
+      "destination": "https://jundrol.com.br/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "jundrol-rolamentos-guilhermehass175-7229s-projects.vercel.app"
+        }
+      ],
+      "destination": "https://jundrol.com.br/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.jundrol.com.br"
+        }
+      ],
+      "destination": "https://jundrol.com.br/$1",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
