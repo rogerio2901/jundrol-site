@@ -1,0 +1,44 @@
+name: preparar-cloudflare
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/preparar-cloudflare.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ghostscript
+      - name: Build igual ao do Cloudflare
+        run: |
+          npm install --no-save --no-audit --no-fund three@0.160.0 pdfjs-dist@5.4.624 tesseract.js@6.0.1 @tesseract.js-data/por@1.0.0 @tesseract.js-data/eng@1.0.0
+          time sh build.sh
+      - name: Comprimir PDFs acima de 25 MiB
+        run: |
+          mkdir -p /tmp/cf
+          for f in dist/assets/catalogos/*.pdf; do
+            s=$(stat -c %s "$f")
+            if [ "$s" -gt 26214400 ]; then
+              gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/ebook -dColorImageResolution=200 -dGrayImageResolution=200 -dMonoImageResolution=600 -sOutputFile="/tmp/cf/$(basename "$f")" "$f"
+              ls -l "$f" "/tmp/cf/$(basename "$f")"
+            fi
+          done
+          git checkout -- .
+          git clean -fdq -e node_modules -e dist
+          mkdir -p cloudflare && cp /tmp/cf/*.pdf cloudflare/
+          node cloudflare.mjs
+          find dist -type f | wc -l
+          du -sh dist
+      - name: Salvar PDFs comprimidos
+        run: |
+          git rm -q .github/workflows/preparar-cloudflare.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cloudflare/
+          git commit -q -m "PDFs comprimidos para o limite de 25 MiB do Cloudflare Pages"
+          git push

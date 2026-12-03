@@ -1,6 +1,6 @@
 # Site Jund-Rol Rolamentos
 
-Código do site **https://jundrol.com.br**, publicado na Vercel.
+Código do site **https://jundrol.com.br**, publicado no Cloudflare Pages.
 
 ## Como o site é gerado
 
@@ -35,7 +35,22 @@ Atenção: os scripts de patch alteram arquivos no lugar. Para rodar de novo, vo
 - Notícias: um arquivo `.json` por notícia em `content/noticias/`
 - Fotos, logos e catálogos PDF: `assets/`
 
-## Vercel
+## Cloudflare Pages
+
+Configuração do projeto (Workers & Pages → Create → Pages → Connect to Git):
+
+- Framework preset: **None**
+- Build command:
+  `npm install --no-save --no-audit --no-fund three@0.160.0 pdfjs-dist@5.4.624 tesseract.js@6.0.1 @tesseract.js-data/por@1.0.0 @tesseract.js-data/eng@1.0.0 && sh build.sh && node cloudflare.mjs`
+- Build output directory: `dist`
+- Variável de ambiente: `NODE_VERSION` = `22`
+
+O `cloudflare.mjs` troca os PDFs acima de 25 MiB (limite do Cloudflare) pelas versões comprimidas da pasta `cloudflare/` e gera o arquivo `_headers`.
+
+## Vercel (antigo)
+
+O `vercel.json` continua no repositório caso o site volte para a Vercel.
+
 
 - Projeto: `jundrol-rolamentos`, Framework "Other", sem variáveis de ambiente
 - Domínios: `jundrol.com.br` (principal) e `www.jundrol.com.br` (redireciona)
