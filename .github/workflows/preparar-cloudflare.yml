@@ -27,7 +27,7 @@ jobs:
               o="/tmp/cf/$(basename "$f")"
               # Primeiro sem perda (qpdf). Se ainda passar de 25 MiB, reduz as imagens com o ghostscript.
               qpdf --object-streams=generate --compress-streams=y --recompress-flate --compression-level=9 "$f" "$o"
-              if [ "$(stat -c %s "$o")" -gt 26000000 ]; then
+              if [ "$(stat -c %s "$o")" -gt 26214400 ]; then
                 gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dCompatibilityLevel=1.6 -dPDFSETTINGS=/ebook -dColorImageResolution=200 -dGrayImageResolution=200 -dMonoImageResolution=600 -sOutputFile=/tmp/gs.pdf "$f"
                 qpdf --object-streams=generate --compress-streams=y --recompress-flate --compression-level=9 /tmp/gs.pdf "$o"
               fi
