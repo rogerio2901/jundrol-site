@@ -1,0 +1,12 @@
+.hero-mobile-intro{display:none}
+@media(max-width:600px){
+.hero{padding-block:26px 30px}.hero-inner{grid-template-columns:minmax(0,1fr);gap:14px}.hero-copy{display:contents}
+.hero-kicker{order:0;margin:0;font-size:.72rem;letter-spacing:.07em}.hero h1{order:1;font-size:clamp(1.8rem,7.8vw,2.25rem);line-height:1.1;letter-spacing:-.025em;margin:0;max-width:18em}.hero .hero-lead{display:none}
+.hero-mobile-intro{display:block;order:2;margin:0 0 4px;font-size:1rem;line-height:1.45;color:var(--on-brand)}
+.hero-art.hero-carousel{order:3;width:100%;aspect-ratio:16/9;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.hero-search{order:4;width:100%;margin:4px 0 0;padding:5px;gap:4px;box-shadow:none;border-radius:12px}.hero-search .input-icon{min-width:0}.hero-search input{width:100%;padding-right:4px;min-height:46px}.hero-search .btn{width:76px;min-height:46px;border-radius:8px}.hero-search .btn .icon{display:none}.hero-search .btn::after{content:'Buscar';font-size:.95rem}
+.hero .button-row{order:5;margin:0;gap:10px}.hero .button-row .btn{min-height:48px;font-size:.95rem;padding:10px}.hero .button-row .btn .icon{width:18px;height:18px}.hero .button-row .btn-light>.icon{display:none}
+.hc-dots{bottom:12px;gap:6px}.hc-dots span{width:7px;height:7px}.hc-dots span.is-on{width:22px}}
+
+@media(max-width:600px){body:has(.hero) .floating-wa{display:none}.hero .button-row .lbl-short{white-space:nowrap}.hero .button-row .btn{gap:6px}}
+@media(max-width:360px){.hero h1{font-size:1.65rem}.hero .button-row .btn{font-size:.875rem}.hero .button-row .btn-wa .icon{display:none}}

@@ -1,0 +1,156 @@
+// seo.mjs (Ghass SEO review 2026-11-23). Runs last in build.sh, over the finished dist/.
+// 1. Old host jundrol-rolamentos.vercel.app -> https://jundrol.com.br in every page, sitemap and robots.
+// 2. Share image alt/type: product photos no longer say "Logo da Jund-Rol"; og:image:type follows the file.
+// 3. Home photo empresa-interior.avif gets alt text.
+// 4. News: NewsArticle gets dateModified + publisher; og/Twitter tags on /noticias/ and on each article.
+// 5. News listing paginated (/noticias/pagina/N/) when there are more than PER_PAGE stories.
+// 6. Sitemap: news entries rebuilt from content/noticias with <lastmod>, plus listing pages.
+import fs from 'node:fs';
+import path from 'node:path';
+const ORIGIN = 'https://jundrol.com.br';
+const OLD = /https?:\/\/jundrol-rolamentos\.vercel\.app/g;
+const PER_PAGE = 10;
+const SITE = 'Jund-Rol Rolamentos';
+const LOGO_OG = ORIGIN + '/assets/og-jundrol.png';
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const strip = v => String(v).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const meta = (h, prop) => (h.match(new RegExp(`<meta (?:property|name)="${prop}" content="([^"]*)"`)) || [])[1];
+const has = (h, prop) => new RegExp(`<meta (?:property|name)="${prop}"`).test(h);
+const add = (h, tags) => tags ? h.replace('</head>', tags + '</head>') : h;
+const typeOf = u => ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', avif: 'image/avif', gif: 'image/gif' }[(u.split('?')[0].split('.').pop() || '').toLowerCase()]);
+let changed = 0;
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out); else out.push(p);
+  }
+  return out;
+}
+
+// Social tags shared by every page: twitter:* mirrors og:*, image alt/type fixed.
+function social(h) {
+  const img = meta(h, 'og:image');
+  if (img) {
+    const t = typeOf(img);
+    if (t) h = h.replace(/<meta property="og:image:type" content="[^"]*">/, `<meta property="og:image:type" content="${t}">`);
+    if (!img.includes('og-jundrol')) {
+      const h1 = strip((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '') || meta(h, 'og:title') || SITE;
+      h = h.replace(/<meta property="og:image:alt" content="Logo da Jund-Rol Rolamentos">/, `<meta property="og:image:alt" content="${esc(h1)}">`);
+      // Size tags described the 1200x630 logo card, not product photos.
+      if (/\/assets\/produtos\//.test(img)) h = h.replace(/<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">/, '');
+    }
+  }
+  let tags = '';
+  if (!has(h, 'og:site_name')) tags += `<meta property="og:site_name" content="${SITE}">`;
+  if (!has(h, 'og:locale')) tags += '<meta property="og:locale" content="pt_BR">';
+  if (!has(h, 'twitter:card')) tags += '<meta name="twitter:card" content="summary_large_image">';
+  for (const k of ['title', 'description', 'image']) {
+    const v = meta(h, 'og:' + k) || (k === 'title' ? strip((h.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '') : '');
+    if (v && !has(h, 'twitter:' + k)) tags += `<meta name="twitter:${k}" content="${v}">`;
+  }
+  const alt = meta(h, 'og:image:alt');
+  if (alt && !has(h, 'twitter:image:alt')) tags += `<meta name="twitter:image:alt" content="${alt}">`;
+  return add(h, tags);
+}
+
+// ---------- news content ----------
+const NEWS_DIR = 'content/noticias';
+const posts = fs.existsSync(NEWS_DIR) ? fs.readdirSync(NEWS_DIR).filter(f => f.endsWith('.json'))
+  .map(f => JSON.parse(fs.readFileSync(path.join(NEWS_DIR, f), 'utf8'))).filter(p => p.slug && p.date)
+  .sort((a, b) => b.date.localeCompare(a.date)) : [];
+const modified = p => p.dateModified || p.updated || p.date;
+
+// ---------- all pages ----------
+for (const f of walk('dist')) {
+  if (!/\.(html|xml|txt|json|webmanifest)$/.test(f)) continue;
+  let s = fs.readFileSync(f, 'utf8');
+  const before = s;
+  s = s.replace(OLD, ORIGIN);
+  if (f.endsWith('.html')) {
+    s = s.replace(/<img([^>]*src="\/assets\/empresa-interior\.avif"[^>]*?)\salt=""/g, '<img$1 alt="Interior da loja Jund-Rol em Jundiaí, com prateleiras de rolamentos e peças"');
+    s = s.replace(/<img((?:(?!alt=)[^>])*src="\/assets\/empresa-interior\.avif"(?:(?!alt=)[^>])*)>/g, '<img$1 alt="Interior da loja Jund-Rol em Jundiaí, com prateleiras de rolamentos e peças">');
+    // NewsArticle: dateModified + publisher.
+    s = s.replace(/<script type="application\/ld\+json">(\{[^<]*"@type":"NewsArticle"[^<]*\})<\/script>/, (m, j) => {
+      const d = JSON.parse(j);
+      const p = posts.find(x => d.mainEntityOfPage && d.mainEntityOfPage.endsWith('/noticias/' + x.slug + '/'));
+      if (!d.dateModified) d.dateModified = p ? modified(p) : d.datePublished;
+      if (!d.publisher) d.publisher = { '@type': 'Organization', name: SITE, url: ORIGIN + '/', logo: { '@type': 'ImageObject', url: ORIGIN + '/assets/logo.png' } };
+      if (d.author && !d.author.url) d.author.url = ORIGIN + '/empresa/';
+      if (!d.inLanguage) d.inLanguage = 'pt-BR';
+      return `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`;
+    });
+    if (/"@type":"NewsArticle"/.test(s)) {
+      const d = JSON.parse(s.match(/<script type="application\/ld\+json">(\{[^<]*"@type":"NewsArticle"[^<]*\})<\/script>/)[1]);
+      let t = '';
+      if (!has(s, 'article:published_time')) t += `<meta property="article:published_time" content="${d.datePublished}">`;
+      if (!has(s, 'article:modified_time')) t += `<meta property="article:modified_time" content="${d.dateModified}">`;
+      s = add(s, t);
+    }
+    if (/<link rel="canonical"/.test(s) || /<meta property="og:/.test(s)) s = social(s);
+  }
+  if (s !== before) { fs.writeFileSync(f, s); changed++; }
+}
+
+// ---------- /noticias/ listing: share image + pagination ----------
+const LIST = 'dist/noticias/index.html';
+const extraPages = [];
+if (fs.existsSync(LIST)) {
+  let h = fs.readFileSync(LIST, 'utf8');
+  const first = posts[0];
+  const img = first ? `${ORIGIN}/noticias/${first.slug}.webp` : LOGO_OG;
+  let t = '';
+  if (!has(h, 'og:type')) t += '<meta property="og:type" content="website">';
+  if (!has(h, 'og:image')) t += `<meta property="og:image" content="${img}"><meta property="og:image:type" content="${typeOf(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(first ? (first.alt || first.title) : 'Logo da Jund-Rol Rolamentos')}">`;
+  h = social(add(h, t));
+  const stories = h.match(/<article class="story">[\s\S]*?<\/article>/g) || [];
+  if (stories.length > PER_PAGE) {
+    const pages = Math.ceil(stories.length / PER_PAGE);
+    const url = n => n === 1 ? '/noticias/' : `/noticias/pagina/${n}/`;
+    const base = h;
+    const start = base.indexOf(stories[0]);
+    const end = base.indexOf(stories[stories.length - 1]) + stories[stories.length - 1].length;
+    for (let n = 1; n <= pages; n++) {
+      const nav = `<nav class="news-pages" aria-label="Páginas de notícias">${n > 1 ? `<a href="${url(n - 1)}" rel="prev">← Mais recentes</a>` : ''}<span>Página ${n} de ${pages}</span>${n < pages ? `<a href="${url(n + 1)}" rel="next">Mais antigas →</a>` : ''}</nav>`;
+      let p = base.slice(0, start) + stories.slice((n - 1) * PER_PAGE, n * PER_PAGE).join('') + nav + base.slice(end);
+      p = p.replace('</style>', '.news-pages{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:40px 0 0}</style>');
+      if (n > 1) {
+        p = p.replace(/(<link rel="canonical" href=")[^"]*"/, `$1${ORIGIN}${url(n)}"`)
+          .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${ORIGIN}${url(n)}"`)
+          .replace(/<title>([\s\S]*?)<\/title>/, (m, x) => `<title>${x.replace(/ \| /, ` (página ${n}) | `)}</title>`)
+          .replace('<h1>Notícias</h1>', `<h1>Notícias <small>página ${n}</small></h1>`);
+        const dir = `dist/noticias/pagina/${n}`;
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(dir + '/index.html', p);
+        extraPages.push(url(n));
+      } else h = p;
+    }
+  }
+  fs.writeFileSync(LIST, h);
+  console.log('SEO noticias', stories.length, 'matérias,', extraPages.length + 1, 'página(s)');
+}
+
+// ---------- sitemap: news with lastmod ----------
+const SM = 'dist/sitemap.xml';
+if (fs.existsSync(SM)) {
+  let x = fs.readFileSync(SM, 'utf8');
+  x = x.replace(/\s*<url><loc>https:\/\/jundrol\.com\.br\/noticias\/[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>/g, '');
+  const lines = [];
+  if (posts.length) {
+    lines.push(`  <url><loc>${ORIGIN}/noticias/</loc><lastmod>${posts.map(modified).sort().pop()}</lastmod></url>`);
+    for (const u of extraPages) lines.push(`  <url><loc>${ORIGIN}${u}</loc></url>`);
+    for (const p of posts) lines.push(`  <url><loc>${ORIGIN}/noticias/${p.slug}/</loc><lastmod>${modified(p)}</lastmod></url>`);
+  } else if (fs.existsSync(LIST)) lines.push(`  <url><loc>${ORIGIN}/noticias/</loc></url>`);
+  x = x.replace(/\s*<\/urlset>\s*$/, '\n' + lines.join('\n') + '\n</urlset>\n');
+  // Every other page gets the build date as lastmod (pages are regenerated on each deploy).
+  const today = new Date().toISOString().slice(0, 10);
+  x = x.replace(/<url><loc>([^<]*)<\/loc><\/url>/g, `<url><loc>$1</loc><lastmod>${today}</lastmod></url>`);
+  fs.writeFileSync(SM, x);
+}
+
+// ---------- checks ----------
+const left = walk('dist').filter(f => /\.(html|xml|txt)$/.test(f) && /jundrol-rolamentos\.vercel\.app/.test(fs.readFileSync(f, 'utf8')));
+if (left.length) throw new Error('SEO: old host still in ' + left.slice(0, 5).join(', '));
+const home = fs.readFileSync('dist/index.html', 'utf8');
+if (!home.includes(`<link rel="canonical" href="${ORIGIN}/">`)) throw new Error('SEO: home canonical');
+console.log('SEO OK', changed, 'arquivos ajustados; sitemap com', posts.length, 'notícias');

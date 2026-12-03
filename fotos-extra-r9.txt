@@ -1,0 +1,35 @@
+  // ---- round 10 (2026-11-18): distinct housings, LD, Boston Gear cover for the Automação category card ----
+  ...(() => {
+    const BK = s => PG("https://bearing-king.co.uk/products/" + s);
+    const X = {
+      sng: "https://products.bearingdistributors.com/ImgMedium/SNG_wTS_SealBW.jpg",
+      saf509: "https://usarollerchain.com/cdn/shop/files/2783-SAF509-HOUSING-2.png?v=1756340003",
+      nsk: "https://www.nsk.com/content/dam/nsk/shared-assets/images/products/bearing-units/PP%2520Pillow%2520Blocks_1_SAF%2520Split%2520Pillow%2520Blocks_555x555.jpg",
+      fsnl528: BK("fsnl528-skf-split-plummer-block-housing"),
+      saf536: PG("https://usarollerchain.com/saf536-housing-p/2783-saf536-housing.htm"),
+      fsnl518: BK("fsnl518-615-skf-split-plummer-block-housing"),
+      fsnl530: BK("fsnl530-skf-split-plummer-block-housing"),
+      snl205: BK("snl205-skf-split-plummer-block-housing-for-25mm-shaft"),
+      snl207: BK("snl207-skf-split-plummer-block-housing-for-35mm-shaft"),
+    };
+    const P = Object.values(X);
+    const C = k => [X[k], ...P.filter(x => x !== X[k])];
+    process.on("exit", () => {
+      const f = ["png", "jpg", "webp"].map(x => "assets/produtos/boston-gear." + x).find(p => fs.existsSync(p));
+      if (!f) return console.log("FOTOEXTRA boston-gear capa: sem foto");
+      fs.mkdirSync("assets/automacao/fotos", { recursive: true });
+      fs.copyFileSync(f, "assets/automacao/fotos/boston-gear." + f.split(".").pop());
+      const b = fs.readFileSync("build.mjs", "utf8"), de = "'robos-cartesianos': 'kk' };";
+      if (b.split(de).length !== 2) return console.log("FOTOEXTRA boston-gear capa: AUTO_COVER não encontrado");
+      fs.writeFileSync("build.mjs", b.replace(de, "'robos-cartesianos': 'kk', 'boston-gear': 'boston-gear' };"));
+      console.log("FOTOEXTRA boston-gear capa ok", f);
+    });
+    return {
+      "mancais-mancais-caixa-hmi-hmh-hpi-hph": C("sng"), "mancais-mancais-caixa-hfr": C("saf509"), "mancais-mancais-caixa-stm": C("nsk"),
+      "mancais-mancais-caixa-pdn": C("fsnl528"), "mancais-mancais-caixa-bspa": C("saf536"),
+      "correias-correias-ld": [PG("https://www.zoro.com/pix-bbx185-v-belt-bb-x-dual-cogged-2132-x-bbx185/i/G009721484/", /bbx|dual|cogged/i), PG("https://www.zoro.com/pix-bbx158-v-belt-bb-x-dual-cogged-2132-x-1626in-oc-bbx158/i/G009721408/", /bbx|dual|cogged/i), PG("https://usarollerchain.com/collections/shop/products/bx24-v-belt")],
+    };
+  })(),
+  // ---- round 11: last housing ----
+  "mancais-mancais-caixa-bspa": ["https://www.nsk.com/content/dam/nsk/shared-assets/images/products/bearing-units/PP%20Pillow%20Blocks_1_SAF%20Split%20Pillow%20Blocks_555x555.jpg", PG("https://www.mrosupply.com/products/2793924/", /^(?!.*(noimage|logo)).*(uploads|saf)/i), PG("https://usarollerchain.com/products/2783-saf509-housing"), PG("https://bearing-king.co.uk/products/snl207-skf-split-plummer-block-housing-for-35mm-shaft")],
+  "lubrificantes-remocel-desengraxante-concentrado-para-pisos-e-equipamentos": [PG("https://cobaltindustrial.ca/products/lloyds-laboratories-58620-eco-certified-industrial-cleaner-degreaser-concentrate-20-l-pail-525-gal"), PG("https://www.atom.com.au/products/supreme-industrial-degreaser-20l-1"), PG("https://cobaltindustrial.ca/collections/vendors/products/heavy-duty-degreaser-20-l-dctopw1")],

@@ -1,0 +1,16 @@
+/* ---------- Desenhos técnicos (produtos sem foto) ---------- */
+.desenho { width: 100%; height: 100%; color: var(--brand); background: #fff; display: block; }
+.desenho .dz * { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.desenho .f { fill: var(--brand-soft); }
+.desenho .f2 { fill: #c9c3f2; }
+.desenho .w { fill: #fff; }
+.desenho .d { fill: currentColor; }
+.desenho .af { fill: #f6c9c1; stroke: #e0533d; }
+.desenho .a { fill: none; stroke: #e0533d; }
+.desenho .w0 { fill: none; stroke: #fff; stroke-width: 2; }
+.desenho path:not([class]), .desenho .dz ellipse:not([class]), .desenho .dz circle:not([class]), .desenho .dz rect:not([class]) { fill: none; }
+.desenho .t, .desenho .ta, .desenho .tb, .desenho .tw { font-family: inherit; font-weight: 700; stroke: none; letter-spacing: .02em; }
+.desenho .t { fill: var(--muted, #556); font-size: 13px; }
+.desenho .ta { fill: #e0533d; }
+.desenho .tb { fill: currentColor; }
+.desenho .tw { fill: #b23a26; }

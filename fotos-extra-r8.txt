@@ -1,0 +1,70 @@
+  // ---- round 8 (2026-11-17): shop pages of the same product type; later keys override earlier ones ----
+  ...(() => {
+    const AIMS = s => PG("https://aimsindustrial.com.au/products/" + s);
+    const RUBIX = ["G1112006796", "G1112006746", "G1112006766", "G1112006772", "G1112006767", "G1112006748", "G1112006777", "G1112006744", "G1112006770", "G1112006791", "G1112006769", "G1112006771", "G1112006781", "G1112006775", "G1112006738"].map(id => PG("https://uk.rubix.com/en/plummer-block-housing/p-" + id));
+    const CAIXA = [...RUBIX, PG("https://www.acorn-ind.co.uk/p/rhp/split-plummer-block-housings/sd3140-rhp/", /product-im/i), PG("https://www.acorn-ind.co.uk/p/rhp/split-plummer-block-housings/sd3144-rhp/", /product-im/i), PG("https://www.ldk-bearings.com/products/sng5-plummer-block-bearing-housing"), ...["fsaf516-timken", "safs528-timken", "sd3138-timken", "snv100-fag", "sns3134-fag", "snh516-skf", "sbd-housing"].map(c => PG("https://www.acorn-ind.co.uk/p/" + c.split("-").pop() + "/split-plummer-block-housings/" + c + "/", /product-im/i))];
+    return {
+      "mancais-mancais-caixa-bnd": CAIXA, "mancais-mancais-caixa-sai": CAIXA, "mancais-mancais-caixa-hmi-hmh-hpi-hph": CAIXA, "mancais-mancais-caixa-hfr": CAIXA,
+      "mancais-mancais-caixa-stm": CAIXA, "mancais-mancais-caixa-pdn": CAIXA, "mancais-mancais-caixa-bspa": CAIXA,
+      "lubrificantes-fluido-hidraulico-antichama": [PG("https://shopmtn.co.uk/products/pennine-fire-resistant-hydraulic-oils-water-glycol-fluid-c"), PG("https://www.mlperformance.co.uk/products/mobil-pyrotec-hfd-u-46-pail-20ltr-155801"), PG("https://eng-ls.co.uk/industry-sector/energy/aztec-water-glycol-hydraulic-fluid-hfc-46-x-20-litres"), PG("https://www.mrfilter.com.au/fire-resistant-hydraulic-fluid-68-20l")],
+      "lubrificantes-lubrificante-para-usinagem-de-metais": [PG("https://www.cutwel.co.uk/20l-cutsol-cleancut-uni-high-performance-semi-synthetic-metalworking-water-soluble-cutting-fluid-coolant-suitable-for-soft-to-hard-water-low-foming-formaldehyde-boron-chlorine-free-cutwel-pro-cl162-020"), PG("https://towntools.co.uk/products/rocol-multisol-water-mix-cutting-fluid-20-litre"), PG("https://www.mrfilter.com.au/hi-tec-biocut-3755-cutting-fluid-20-litre"), RC("ultracut-320")],
+      "lubrificantes-lubrificante-para-usinagem-media-e-severa-de-metais": [PG("https://www.cutwel.co.uk/20l-c12-megacut-ultra-neat-cutting-oil-cutwel-pro-cl612-020"), PG("https://uk.rubix.com/en/ultracut-evo-250/p-G1287000067"), PG("https://www.cutwel.co.uk/20l-cutsol-ultra-v7-high-performance-heavy-duty-semi-synthetic-metalworking-water-soluble-cutting-fluid-coolant-suitable-for-soft-to-hard-water-low-foaming-chlorine-formaldehyde-free-cutwel-pro-cl120-020"), AIMS("excision-xdp900-neat-cutting-threading-oil"), PG("https://www.greasejunkie.com/products/sealey-nco-5l-neat-cutting-oil-5l"), RC("ultracut-370-ep")],
+      "lubrificantes-unicort-fluido-de-corte-especial": [AIMS("garrick-soluble-cutting-oil"), PG("https://www.hampdon.com.au/ABLE-Westchem-Soluble-Cutting-Oil-20-Litre"), PG("https://www.bayengineerssupplies.co.nz/products/rocol-ry561411")],
+      "lubrificantes-deltacut": [PG("https://excision.com.au/products/xdp905-oil-5l"), AIMS("excision-xdp900-neat-cutting-threading-oil"), PG("https://www.tfmsuperstore.co.uk/products/cora-b-neat-cutting-oil-5-litre/"), PG("https://www.greasejunkie.com/products/sealey-nco-5l-neat-cutting-oil-5l")],
+      "lubrificantes-metalform": [PG("https://www.olieonline.co.uk/qh-pressmax-ve-2660"), PG("https://eng-ls.co.uk/buy-total-martol-ep65-cf-stamping-oil-x-20-litres"), PG("https://www.matrix-lubricants.com/products/fdx-180"), PG("https://www.kellerheartt.com/collections/vendors/products/truegard-drawing-oil-3694-55-gallon-drum")],
+      "lubrificantes-aditivo-para-solucao-de-molha": [PG("https://ballanddoggett.com.au/product/fountain-solution/"), PG("https://midstatelitho.com/collections/fountain-solution")],
+      "lubrificantes-alumax-produtos-para-limpeza-de-aluminio": [PG("https://www.weldingsupply.com.au/products/callington-albright-20lt-aluminium-brightener-cleaner"), PG("https://cobaltindustrial.ca/products/lloyds-laboratories-77820-aluminum-brightener-and-cleaner-restores-aluminum-to-bright-white-bare-aluminum-20-l-pail-525-gal"), PG("https://www.silmid.com/cleaners/specialty-cleaners/Nielsen-L020-Aluminium-Cleaner-20Lt-Pail/"), PG("https://www.lawsonproducts.com/products/dazzler-aluminum-cleaner-and-brightener-dl1220-20")],
+      "lubrificantes-lupacid-detergente-acido": [PG("https://www.crystalwhite.com.au/products/acid-wash-5lt"), PG("https://www.realkleen.co.uk/collections/all/products/extra-strong-acidic-cleaner"), PG("https://www.janitorialsupplies.co.uk/clover-acid-wash-80-extra-strength-acidic-cleaner-5l"), PG("https://supplyvan.com/chemex-acid-cleaner-5-litre.html")],
+      "lubrificantes-remocel-desengraxante-concentrado-para-pisos-e-equipamentos": [PG("https://cobaltindustrial.ca/products/lloyds-laboratories-58620-eco-certified-industrial-cleaner-degreaser-concentrate-20-l-pail-525-gal"), PG("https://cobaltindustrial.ca/collections/vendors/products/heavy-duty-degreaser-20-l-dctopw1"), PG("https://www.mmem.com.au/chtct-iclc-20l")],
+      "lubrificantes-roxil": [PG("https://www.staples.ca/products/2994947-en-ad-20-heavy-duty-degreasercleaner-20l"), PG("https://www.tenaquip.com/product/aquakem-ad-20-heavy-duty-cleaner-and-degreaser-pail-10511-20l-jl275"), PG("https://www.atom.com.au/products/all-purpose-industrial-cleaner-degreaser-20l"), PG("https://mm.mmem.com.au/chtct-icl-20l")],
+      "lubrificantes-arclean": [PG("https://canada.zep.com/products/solve-20l-ca"), PG("https://www.sealey.co.uk/degreasing-solvent-20l-ak2001/"), PG("https://www.klium.be/en/crc-industrial-degreaser-fps-industrial-degreaser-20-l-2020020bl20l-156029"), PG("https://www.atom.com.au/products/supreme-industrial-degreaser-20l-1")],
+      "lubrificantes-artemp": [PG("https://eng-ls.co.uk/aztec-quenching-oil-32-x-20-litres"), PG("https://matrix-lubricants.com/products/washable-quenching-oil"), PG("https://eng-ls.co.uk/aztec-quenching-oil-22-x-20-litres")],
+      "lubrificantes-rustin-oleo-protetivo-desaguante": [PG("https://www.silmid.com/coatings/corrosion-preventatives/castrol-rustilo-dwx-21-20lt-drum/"), PG("https://www.cromwell.co.uk/shop/lubricants-and-chemicals/oils/sp-dwo-dewatering-short-term-protective-oil-20ltr/p/SOL7404260B"), PG("https://eng-ls.co.uk/aztec-rust-preventative-lt-x-20-litres"), PG("https://www.mrfilter.com.au/hi-tec-de-rust-oil-20ltr")],
+      "lubrificantes-fluido-de-layout": [PG("https://www.silmid.com/coatings/inks-and-markings/dykem-steel-red-layout-fluid-4oz-bottle/"), PG("https://www.zoro.com/dykem-layout-fluid-red-8-oz-bottle-80496/i/G7640768/"), PG("https://www.rshughes.com/products/753769_80396.html")],
+      "adesivos-e-travas-quimicas-travas-e-fixadores-anaerobicos": [AIMS("loctite-243-medium-strength-threadlocker"), AIMS("loctite-263-high-strength-threadlocker"), AIMS("loctite-222-low-strength-threadlocker")],
+      "correias-correias-ld": [OB + "ld-sonstige-riemen.jpg", OB + "ld-flachriemen.jpg", OB + "ld-keilriemen.jpg"],
+      "correias-correias-omega-rainbow": [OB + "omega-rainbow-zahnriemen.jpg", OB + "omega-rainbow-zahnriemen-gruppenbild.jpg", OB + "rainbow-zahnriemen.jpg"],
+      "correias-correias-zr-d": [OB + "zr-d-zahnriemen.jpg", OB + "zr-doppelverzahnt-zahnriemen.jpg", AIMS("gates-twin-power-double-sided-synchronous-belt-tp-section")],
+      "correias-correias-de": [OB + "de-sonstige-riemen.jpg", AIMS("gates-twin-power-htd-double-sided-synchronous-belt-8m-section"), AIMS("gates-twin-power-gt2-double-sided-synchronous-belt-8mgt-section"), AIMS("gates-powergrip-gtx-double-sided-belt-8mx-section"), AIMS("gates-twin-power-gt2-double-sided-synchronous-belt-14mgt-section")],
+      "correias-correias-rf": [OB + "rf-sonstige-riemen.jpg", PG("https://aimsindustrial.com.au/en-nz/products/green-round-polyurethane-belt")],
+      "correias-correias-cf": [OB + "cf-sonstige-riemen.jpg", AIMS("gates-tri-power-notched-cogged-classical-section-belt-ax-section"), AIMS("gates-7m2240-8903-2240-polyflex-belt")],
+      "acoplamentos-acoplamentos-gummi-flexivel-para-baixa-rotacao": [AIMS("flexible-tyre-coupling-half-flange-taperlock-bush"), AIMS("flexible-tyre-coupling-half-flange-pilot-bore")],
+      "acoplamentos-acoplamentos-de-grade-modelo-tm": [PG("https://voomisupply.com/products/falk-corp-1050t10cplgrsb-t-tapered-steelflex-coupling"), PG("https://zoro.com/kop-flex-grid-coupling-tapered-grid-size-1090-1090-grid/i/G3823201"), PG("https://mrosupply.com/shaft-couplings-and-collars/1296415_0758283_falk")],
+      "acoplamentos-acoplamentos-modelo-d": [AIMS("gear-coupling-g20-flanged-sleeve"), PG("https://www.aimsindustrial.com.au/kcp-gear-coupling-1020-g20-flanged-sleeve")],
+      "acoplamentos-acoplamentos-modelo-ap": [PG("https://aimsindustrial.com.au/en-nz/products/flexible-coupling-female-half-pilot-bore")],
+      "acoplamentos-acoplamentos-gr": [AIMS("jaw-coupling-pilot-bore-hub-clearance"), PG("https://aimsindustrial.com.au/en-nz/products/jaw-coupling-nbr-spider-element")],
+      "acoplamentos-acoplamentos-modelo-e": [PG("https://aimsindustrial.com.au/en-nz/products/cone-ring-coupling-bush-half-pilot-bore")],
+      "acoplamentos-acoplamentos-industriais": [PG("https://www.aimsindustrial.com.au/cone-ring-coupling-bush-half-taperlock"), PG("https://www.aimsindustrial.com.au/kcp-gear-coupling-1035-g20-flanged-sleeve"), PG("https://aimsindustrial.com.au/kcp-gear-coupling-1015-g20-flanged-sleeve")],
+      "movimentacao-linear-fusos-de-esferas-laminados-retificados": [PG("https://vxb.com/products/p4-or-c5-precision-ground-ball-screw-50mm-diameter"), PG("https://pbclinear.com/collections/ground-ball-screws"), PG("https://micromech.co.uk/Product/100460/pm")],
+      "movimentacao-linear-fusos-de-esferas-para-alta-carga": [PG("https://pbclinear.com/collections/ground-ball-screws-square-nut"), PG("https://micromech.co.uk/Product/100460/pm")],
+      "esferas-e-roletes-esferas-de-aco": [PG("https://bearing-king.co.uk/products/9mm-diameter-grade-10-52100-hardened-chrome-steel-balls"), PG("https://minibearings.com.au/products/10mm-balls-bl01000chg40"), PG("https://vxb.com/products/10mm-loose-steel-balls-g10-bearing-balls")],
+      "esferas-e-roletes-esferas-de-aco-carbono": [PG("https://simplybearings.co.uk/shop/p654010/1/8-inch-Diameter-Low-Carbon-Soft-Steel-Ball-Bearing/product_info.html"), PG("https://rgpballs.com/en/aisi-1010-1015-low-soft-unhardened-carbon-steel-balls")],
+      "esferas-e-roletes-esferas-de-metal-duro": [PG("https://distributors.minibearings.com.au/products/2-metallic-bl00200tcg25"), PG("https://miniaturebearings.com.au/products/9-525-metallicsteel-ball-bl00953tcg25"), PG("https://vxb.com/products/10-pack-tungsten-carbide-732-bearings-ball-02"), PG("https://smallbearings.com/products/0-5mm-tungsten-carbide-one-bearing"), PG("https://bearingscanada.com/products/1-5mm-tungsten-carbide-one-bearing-ball")],
+      "boston-gear": [PG("https://www.motion.com/products/sku/01107303"), PG("https://www.motion.com/products/sku/01116013")],
+      "vedacoes-especiais": [PG("https://www.seals-shop.com/eu/en/bxyy000005pt004-bu-ring-special/p/BXYY000005PT004"), PG("https://kintek-solution.com/products/customizable-high-temperature-resistant-anti-static-ptfe-insulating-gaskets-flame-retardant-corrosion-proof-industrial-seals")],
+    };
+  })(),
+  // ---- round 9 (2026-11-18): remaining housings, LD, Omega Rainbow, Boston Gear ----
+  ...(() => {
+    const SB = "https://simplybearings.co.uk/shop/", BP = "https://bepltd.com/collections/plummer-block-housings/products/";
+    const H = {
+      se207sb: PG(SB + "p800703/SKF-SE207-Cast-Iron-Split-Pillow-Block-Housing/product_info.html"),
+      se209sb: PG(SB + "p800705/SKF-SE209-Cast-Iron-Split-Pillow-Block-Housing/product_info.html"),
+      snl505: PG("https://bearing-king.co.uk/products/snl505-skf-split-plummer-block-housing-for-20mm-shaft"),
+      snl517: PG(BP + "snl517-125x183x260mm-skf-plummer-block-housing"),
+      se207bp: PG(BP + "se207-premium-branded-split-plummer-pillow-block-housing"),
+      se209bp: PG(BP + "se209-premium-branded-split-plummer-pillow-block-housing"),
+      snl3138: PG("https://simplybearings.co.uk/products/snl3138g-skf"),
+      snl3140: PG("https://simplybearings.co.uk/products/snl3140g-skf"),
+    };
+    const P = Object.values(H);
+    const C = first => [H[first], ...P.filter(x => x !== H[first])];
+    return {
+      "mancais-mancais-caixa-bnd": C("se207sb"), "mancais-mancais-caixa-sai": C("snl505"), "mancais-mancais-caixa-hmi-hmh-hpi-hph": C("snl517"),
+      "mancais-mancais-caixa-hfr": C("se209sb"), "mancais-mancais-caixa-stm": C("snl3138"), "mancais-mancais-caixa-pdn": C("snl3140"),
+      "mancais-mancais-caixa-bspa": C("se209bp"),
+      "correias-correias-ld": [PG("https://web.optibelt.com/en-us/v-belts/optibelt-ld-4948798413716")],
+      "correias-correias-omega-rainbow": [PG("https://www.tyma.eu/products/htd-3m-5/", /htd|synchro|belt|riemen/i), PG("https://www.tyma.eu/products/timing-belts/linear/htd/", /htd|synchro|belt|riemen/i), PG("https://www.roth-ing.de/en/products/drive-elements/polyurethane-timing-belts/open-ended-open-lengths/htd-profile", /htd|zahnriemen|belt/i)],
+      "boston-gear": [PG("https://www.mrosupply.com/products/42637/"), PG("https://www.mrosupply.com/speed-reducers/1347867_nh830060627_electragrove-gear/"), PG("https://www.motion.com/products/sku/01115989"), PG("https://www.motion.com/products/sku/01116764")],
+    };
+  })(),

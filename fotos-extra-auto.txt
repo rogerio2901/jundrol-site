@@ -1,0 +1,28 @@
+  // ---- round 12 (2026-11-18): Automação products that had no photo; each photo used once ----
+  ...(() => {
+    const MRO = "https://www.mrosupply.com/";
+    const PH = "https://pneu-hyd.co.th/hiwin-robot/multi-axis-robot/scara-robots/";
+    const VXB = s => PG("https://vxb.com/products/" + s);
+    const BS = ["high-precision-ball-screw-sfu4010-40mm-ballnut-end", "high-precision-ground-sfu50-ballscrew-with-keyway", "c5-grade-32mm-ball-screw-sfu3205-with-nut-and-bk25", "25mm-ball-screw-sfu2510-anti-backlash-with-metal-n", "heavy-duty-20mm-ball-screw-for-cnc-machines-sfu200", "ultra-low-backlash-ball-screw-sfu2004-800mm-travel", "high-precision-ball-screw-sfu2504-1000mm-for-diy-c", "anti-backlash-25mm-ballscrew-sfu2505-rm2505-with-2", "sfu1605-ball-screw-cnc-kit-16mm-diameter-5mm-lead"].map(VXB);
+    const F = i => [BS[i], ...BS.filter((_, j) => j !== i)];
+    const RED700 = [PG(MRO + "speed-reducers/96711607_30726153_boston-gear/"), PG(MRO + "speed-reducers/96712421_30726323_boston-gear/"), PG(MRO + "speed-reducers/96713257_30728662_boston-gear/"), PG(MRO + "speed-reducers/41656_37620_boston-gear/")];
+    return {
+      "robos-articulados/rt605": [PG("https://www.pneu-hyd.co.th/robots/hiwin/articulated-robots/hiwin-articulated-robot-ra605-909-gc.html", /ra605/i), PG("https://pr.mono.ipros.com/en/hiwin/product/detail/2000430412")],
+      "robos-articulados/ra620": ["https://www.pneu-hyd.co.th/images/Products/robots/hiwin/articulated/ra620-1739/RA620-1739.jpg", PG("https://www.pneu-hyd.co.th/robots/hiwin/articulated-robots/hiwin-articulated-robot-ra620-1739.html", /ra620/i)],
+      "robo-scara-serie-lu/rs405-500": [PG(PH + "rs405-series.html", /rs405/i), PG("https://pr.mono.ipros.com/en/hiwin/product/detail/2000430421")],
+      "robo-scara-serie-lu/rs410-700": [PG(PH + "rs410-series/hiwin-scara-robot-rs410-700-400-lu.html", /rs410-700/i)],
+      "robo-scara-serie-lu/rs410-800": [PG(PH + "rs410-series/hiwin-scara-robot-rs410-800-400-lu.html", /rs410-800/i)],
+      "servomotores/controlador-himc": [PG("https://motioncontrolsystems.hiwin.com/item/ac-servo-motors-drives-and-controllers/himc-multi-axis-motion-controller/item-30928", /himc|controller|30928/i), PG("https://motioncontrolsystems.hiwin.com/item/ac-servo-and-drives/himc-multi-axis-motion-controller/item-30928", /\.(jpe?g|png|webp)/i), PG("https://hiwin.com/products/ac-servo-motors", /himc|controller/i), PG("https://motioncontrolsystems.hiwin.com/category/ac-servo-motors-drives-and-controllers", /himc|controller/i)],
+      "robos-industriais-hiwin/rd403": ["https://www.pneu-hyd.co.th/images/Products/robots/hiwin/delta/rd403-1100-fs/RD403-1100-FS.jpg", PG("https://pneu-hyd.co.th/robots/hiwin/delta-robots.html", /rd403|delta/i), PG("https://www.pneu-hyd.co.th/robots/hiwin/delta-robots.html", /rd403|delta/i)],
+      "robos-cartesianos/km": [PG("https://pr.mono.ipros.com/en/hiwin/product/detail/2001484509", /\.(jpe?g|png|webp)/i), PG("https://www.chanchao.com.tw/AutomationTaipei/en/visitorProductDetail.asp?no=126602", /\.(jpe?g|png|webp)/i), PG("https://hiwin.com/?p=1338", /cartesian|multi-axis|xyz|km/i), PG("https://hiwin.com/what-are-cartesian-robots/", /^(?!.*(manifest|logo)).*\.(jpe?g|png|webp)/i), PG("https://engmag.in/?p=79866", /cartesian|hiwin/i), PG("https://fabricatingandmetalworking.com/cost-effective-robots-for-part-inspection-pick-and-place/", /hiwin|cartesian|robot/i), PG("https://www.taiwanexcellence.org/en/award/product/1150252", /\.(jpe?g|png|webp)/i)],
+      "fusos-de-esferas-hiwin/ball-spline": ["https://hiwin.com/wp-content/uploads/2026/08/ball-splines-fs-800x800.png", "https://hiwin.com/wp-content/uploads/2026/08/ball-splines-rs-800x800.png", "https://hiwin.com/wp-content/uploads/2026/08/ball-splines-fsr-800x800.png"],
+      "fusos-maquinas-operatrizes/fusos-romi": F(0), "fusos-maquinas-operatrizes/fusos-okuma": F(1), "fusos-maquinas-operatrizes/fusos-chiron": F(2),
+      "fusos-maquinas-operatrizes/fusos-grob": F(3), "fusos-maquinas-operatrizes/fusos-fanuc-robodrill": F(4),
+      "boston-gear/redutor-serie-700": RED700,
+      "boston-gear/redutor-inox-ss700": [PG(MRO + "speed-reducers/96713018_30749675_boston-gear/"), PG(MRO + "speed-reducers/96712804_30758146_boston-gear"), PG(MRO + "speed-reducers/96711479_30759504_boston-gear")],
+      "boston-gear/redutores-helicoidais": [PG(MRO + "products/41127/"), PG(MRO + "products/41408/"), PG(MRO + "products/41340/"), PG(MRO + "products/41500/")],
+      "boston-gear/engrenagens": [PG(MRO + "gears-gear-racks/35106_30215226_boston-gear/"), PG(MRO + "gears-gear-racks/35103_30215223_boston-gear/")],
+      "boston-gear/acoplamentos": [PG(MRO + "shaft-couplings-and-collars/32124_30214685_boston-gear/"), PG(MRO + "shaft-couplings-and-collars/32147_30214708_boston-gear")],
+      "boston-gear/embreagens-centric": [PG(MRO + "clutches-and-brakes/29101_06234_boston-gear/"), PG(MRO + "clutches-and-brakes/30553_33798_boston-gear")],
+    };
+  })(),
