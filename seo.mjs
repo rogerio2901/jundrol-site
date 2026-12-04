@@ -158,14 +158,29 @@ const LINHAS = {
   'vedacoes': ['Retentores e vedações em Jundiaí | Jund-Rol', 'Retentores, anéis de vedação, gaxetas, raspadores e selos mecânicos em Jundiaí. Envie a medida ou o código e consulte preço pelo WhatsApp.'],
   'correias': ['Correias industriais em Jundiaí: Optibelt | Jund-Rol', 'Correias trapezoidais, sincronizadoras e em poliuretano em Jundiaí, com linha Optibelt. Envie o código ou a medida e consulte preço.'],
   'acoplamentos': ['Acoplamentos em Jundiaí | Jund-Rol', 'Acoplamentos elásticos, de pinos, de grade, de engrenagem e KTR Rotex em Jundiaí. Envie o modelo ou a medida e consulte preço.'],
-  'movimentacao-linear': ['Guias lineares HIWIN em Jundiaí | Jund-Rol', 'Guias lineares, fusos de esferas e módulos lineares HIWIN em Jundiaí. Informe o modelo ou a aplicação e consulte preço e disponibilidade.'],
+  'movimentacao-linear': ['Movimentação linear em Jundiaí: guias e fusos | Jund-Rol', 'Guias lineares, fusos de esferas, rolamentos lineares e atuadores HIWIN em Jundiaí. Informe o modelo ou a aplicação e consulte preço.'],
   'esferas-e-roletes': ['Esferas e roletes em Jundiaí | Jund-Rol', 'Esferas de aço cromo, inox, carbono, cerâmica e metal duro, além de roletes cilíndricos, em Jundiaí. Informe diâmetro e material.'],
   'adesivos-e-travas-quimicas': ['Adesivos e travas químicas em Jundiaí | Jund-Rol', 'Travas e fixadores anaeróbicos, vedadores líquidos, silicone e adesivos instantâneos em Jundiaí. Consulte preço pelo WhatsApp.'],
   'buchas': ['Buchas em Jundiaí | Jund-Rol', 'Buchas de fixação e de desmontagem, porcas, arruelas de trava e chaves de gancho em Jundiaí. Envie o código e consulte preço.']
 };
-for (const [slug, [title, desc]] of Object.entries(LINHAS)) {
-  if (title.length > 60 || desc.length > 155) throw new Error('SEO: título/descrição longos em ' + slug);
-  const f = `dist/produtos/${slug}/index.html`;
+// Brand and automation pages (same rule: title <= 60, description <= 155).
+const PAGINAS = {
+  ...Object.fromEntries(Object.entries(LINHAS).map(([slug, v]) => [`produtos/${slug}`, v])),
+  'marcas/rocol': ['Rocol em Jundiaí: graxas e lubrificantes | Jund-Rol', 'Lubrificantes Rocol em Jundiaí: graxas para rolamentos, grau alimentício e óleos para compressores e redutores. Consulte preço e disponibilidade.'],
+  'marcas/hiwin': ['HIWIN em Jundiaí: guias lineares, fusos e robôs | Jund-Rol', 'Produtos HIWIN em Jundiaí: guias lineares, fusos de esferas, rolamentos lineares, atuadores e robôs industriais. Consulte preço.'],
+  'marcas/nsk': ['Rolamentos NSK em Jundiaí | Jund-Rol', 'Rolamentos NSK em Jundiaí: esferas, contato angular, rolos cilíndricos e cônicos e axiais. Envie o código e consulte preço.'],
+  'marcas/iko': ['Rolamentos de agulhas IKO em Jundiaí | Jund-Rol', 'Rolamentos IKO em Jundiaí: agulhas, rolos cruzados e rolos cilíndricos para roldanas. Envie o código e consulte preço e disponibilidade.'],
+  'marcas/frm': ['Mancais FRM em Jundiaí | Jund-Rol', 'Mancais FRM em Jundiaí: de apoio, flange, tensor, chapa e caixas bipartidas. Envie o código ou a medida do eixo e consulte preço.'],
+  'marcas/optibelt': ['Correias Optibelt em Jundiaí | Jund-Rol', 'Correias Optibelt em Jundiaí: trapezoidais, sincronizadoras e em poliuretano para transmissão industrial. Envie o código e consulte preço.'],
+  'marcas/lps': ['LPS em Jundiaí: fluidos de corte e manutenção | Jund-Rol', 'Produtos LPS em Jundiaí: fluidos de corte e produtos de manutenção para a indústria. Consulte preço e disponibilidade pelo WhatsApp.'],
+  'marcas/magnaflux': ['Magnaflux em Jundiaí: ensaios não destrutivos | Jund-Rol', 'Produtos Magnaflux em Jundiaí para ensaios não destrutivos, como líquido penetrante e partículas magnéticas. Consulte preço.'],
+  'automacao/guias-lineares-hiwin': ['Guias lineares HIWIN: patins e trilhos em Jundiaí | Jund-Rol', 'Guias lineares HIWIN em Jundiaí: patins e trilhos de esferas ou rolos, miniatura, alta carga e baixo ruído. Envie o modelo e consulte preço.'],
+  'automacao/fusos-de-esferas-hiwin': ['Fusos de esferas HIWIN em Jundiaí | Jund-Rol', 'Fusos de esferas HIWIN laminados e retificados em Jundiaí, para alta carga e alta velocidade. Informe o modelo ou as medidas e consulte preço.'],
+  'automacao/robos-industriais-hiwin': ['Robôs industriais HIWIN em Jundiaí | Jund-Rol', 'Robôs HIWIN em Jundiaí: articulados de 6 eixos, SCARA e delta para montagem, manipulação e paletização. Fale com a equipe Jund-Rol.']
+};
+for (const [slug, [title, desc]] of Object.entries(PAGINAS)) {
+  if (title.length > 60 || desc.length > 155) throw new Error('SEO: título/descrição longos em ' + slug + ` (${title.length}/${desc.length})`);
+  const f = `dist/${slug}/index.html`;
   if (!fs.existsSync(f)) continue;
   let h = fs.readFileSync(f, 'utf8');
   h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
