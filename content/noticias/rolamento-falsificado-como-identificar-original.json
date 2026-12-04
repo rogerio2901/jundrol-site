@@ -27,7 +27,12 @@
         "Quem trabalha com manutenção sabe que olhar a peça não basta. A própria Timken admite, em sua página sobre o tema, que \"nem sempre é fácil detectar um rolamento falso\", porque as cópias podem parecer produtos originais e a embalagem \"muitas vezes é uma cópia exata\".",
         "A diferença está no que não aparece. Segundo a NSK, os falsificados costumam sair de fornecedores em países com mão de obra barata e pouca proteção à propriedade intelectual, feitos com materiais de qualidade inferior e embalados para imitar a caixa do fabricante. Na prática, o anel pode trazer a referência certa gravada, enquanto o aço, o tratamento térmico, a precisão de usinagem, a folga interna, a vedação ou a graxa ficam longe da especificação. Nada disso se vê na bancada. Aparece depois, em vibração, temperatura alta e falha precoce.",
         "A NSK lembra também que há aplicações em que o risco vai além do prejuízo, como em aviões, trens e equipamentos médicos."
-      ]
+      ],
+      "figure": {
+        "image": "assets/noticias/rolamento-original-x-falsificado.png",
+        "alt": "Comparação lado a lado de dois rolamentos de rolos cilíndricos com gaiola de latão, um original e um falsificado",
+        "caption": "Rolamento original e falsificado lado a lado: acabamento e gaiola denunciam a cópia. Foto: NSK."
+      }
     },
     {
       "heading": "A conta que não fecha",
@@ -41,7 +46,12 @@
       "paragraphs": [
         "\"Produtos industriais falsificados, como rolamentos, não são comprados intencionalmente pelos clientes\", afirmou Tina Åström, diretora de Proteção de Marca da SKF, à *Machine Design*. Por isso, segundo ela, a melhor arma ainda é informação.",
         "A NSK aponta dois caminhos principais de entrada. O mais óbvio é a compra feita fora dos canais autorizados, atraída por preço ou prazo. O outro costuma passar despercebido: oficinas que reformam motores elétricos, bombas, redutores e ventiladores podem aplicar rolamentos falsificados no reparo. O equipamento volta para a planta pintado e testado, e ninguém fica sabendo o que foi montado lá dentro. Para engenheiros e gestores de manutenção, qualificar esses prestadores e exigir nota fiscal e procedência das peças aplicadas é tão importante quanto controlar as próprias compras."
-      ]
+      ],
+      "figure": {
+        "image": "assets/noticias/apreensao-rolamentos-falsificados.png",
+        "alt": "Agentes de alfândega inspecionam caixas de rolamentos falsificados apreendidos em um armazém",
+        "caption": "Agentes de alfândega inspecionam carga de rolamentos falsificados apreendida. Foto: World Bearing Association."
+      }
     },
     {
       "heading": "Como confirmar a procedência",
