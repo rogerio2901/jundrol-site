@@ -11,5 +11,6 @@ ln -s /tmp/jundrol-news/node_modules/sharp node_modules/sharp 2>/dev/null || tru
 node news.mjs
 node news-menu.mjs
 node precisao.mjs
+node atendimento.mjs
 node aviso.mjs
 node seo.mjs
