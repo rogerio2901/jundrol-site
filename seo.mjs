@@ -148,6 +148,47 @@ if (fs.existsSync(SM)) {
   fs.writeFileSync(SM, x);
 }
 
+// ---------- product lines: titles and descriptions aimed at local searches ----------
+// Search Console (dez/2026): "correias jundiai", "rolamentos em jundiai", "retentores jundiai" have impressions but few clicks.
+const LINHAS = {
+  'rolamentos': ['Rolamentos em Jundiaí: NSK, IKO e HIWIN | Jund-Rol', 'Rolamentos de esferas, rolos, agulhas e alta precisão em Jundiaí. Envie o código ou as medidas e receba preço e disponibilidade pelo WhatsApp.'],
+  'rolamentos-automotivos': ['Rolamentos automotivos em Jundiaí | Jund-Rol', 'Rolamentos de roda, câmbio, alternador e ar-condicionado em Jundiaí. Informe o código ou a aplicação e consulte preço e disponibilidade.'],
+  'mancais': ['Mancais em Jundiaí: FRM e outras marcas | Jund-Rol', 'Mancais de apoio, flange, tensor, chapa, inox e caixas bipartidas SN/SNL em Jundiaí. Envie o código ou a medida do eixo e consulte preço.'],
+  'lubrificantes': ['Lubrificantes industriais em Jundiaí: Rocol e LPS | Jund-Rol', 'Graxas, óleos, fluidos de corte, desengraxantes e lubrificantes grau alimentício em Jundiaí, com Rocol, LPS e Magnaflux. Consulte preço.'],
+  'vedacoes': ['Retentores e vedações em Jundiaí | Jund-Rol', 'Retentores, anéis de vedação, gaxetas, raspadores e selos mecânicos em Jundiaí. Envie a medida ou o código e consulte preço pelo WhatsApp.'],
+  'correias': ['Correias industriais em Jundiaí: Optibelt | Jund-Rol', 'Correias trapezoidais, sincronizadoras e em poliuretano em Jundiaí, com linha Optibelt. Envie o código ou a medida e consulte preço.'],
+  'acoplamentos': ['Acoplamentos em Jundiaí | Jund-Rol', 'Acoplamentos elásticos, de pinos, de grade, de engrenagem e KTR Rotex em Jundiaí. Envie o modelo ou a medida e consulte preço.'],
+  'movimentacao-linear': ['Movimentação linear em Jundiaí: guias e fusos | Jund-Rol', 'Guias lineares, fusos de esferas, rolamentos lineares e atuadores HIWIN em Jundiaí. Informe o modelo ou a aplicação e consulte preço.'],
+  'esferas-e-roletes': ['Esferas e roletes em Jundiaí | Jund-Rol', 'Esferas de aço cromo, inox, carbono, cerâmica e metal duro, além de roletes cilíndricos, em Jundiaí. Informe diâmetro e material.'],
+  'adesivos-e-travas-quimicas': ['Adesivos e travas químicas em Jundiaí | Jund-Rol', 'Travas e fixadores anaeróbicos, vedadores líquidos, silicone e adesivos instantâneos em Jundiaí. Consulte preço pelo WhatsApp.'],
+  'buchas': ['Buchas em Jundiaí | Jund-Rol', 'Buchas de fixação e de desmontagem, porcas, arruelas de trava e chaves de gancho em Jundiaí. Envie o código e consulte preço.']
+};
+// Brand and automation pages (same rule: title <= 60, description <= 155).
+const PAGINAS = {
+  ...Object.fromEntries(Object.entries(LINHAS).map(([slug, v]) => [`produtos/${slug}`, v])),
+  'marcas/rocol': ['Rocol em SP: graxas e lubrificantes industriais | Jund-Rol', 'Lubrificantes Rocol para todo o estado de São Paulo: graxas para rolamentos, grau alimentício e óleos para compressores e redutores.'],
+  'marcas/hiwin': ['HIWIN em SP: guias lineares, fusos e robôs | Jund-Rol', 'Produtos HIWIN para todo o estado de São Paulo: guias lineares, fusos de esferas, rolamentos lineares, atuadores e robôs. Consulte preço.'],
+  'marcas/nsk': ['Rolamentos NSK em Jundiaí | Jund-Rol', 'Rolamentos NSK em Jundiaí: esferas, contato angular, rolos cilíndricos e cônicos e axiais. Envie o código e consulte preço.'],
+  'marcas/iko': ['Rolamentos de agulhas IKO em Jundiaí | Jund-Rol', 'Rolamentos IKO em Jundiaí: agulhas, rolos cruzados e rolos cilíndricos para roldanas. Envie o código e consulte preço e disponibilidade.'],
+  'marcas/frm': ['Mancais FRM em Jundiaí | Jund-Rol', 'Mancais FRM em Jundiaí: de apoio, flange, tensor, chapa e caixas bipartidas. Envie o código ou a medida do eixo e consulte preço.'],
+  'marcas/optibelt': ['Correias Optibelt em Jundiaí | Jund-Rol', 'Correias Optibelt em Jundiaí: trapezoidais, sincronizadoras e em poliuretano para transmissão industrial. Envie o código e consulte preço.'],
+  'marcas/lps': ['LPS em Jundiaí: fluidos de corte e manutenção | Jund-Rol', 'Produtos LPS em Jundiaí: fluidos de corte e produtos de manutenção para a indústria. Consulte preço e disponibilidade pelo WhatsApp.'],
+  'marcas/magnaflux': ['Magnaflux em Jundiaí: ensaios não destrutivos | Jund-Rol', 'Produtos Magnaflux em Jundiaí para ensaios não destrutivos, como líquido penetrante e partículas magnéticas. Consulte preço.'],
+  'automacao/guias-lineares-hiwin': ['Guias lineares HIWIN em SP: patins e trilhos | Jund-Rol', 'Guias lineares HIWIN para todo o estado de São Paulo: patins e trilhos de esferas ou rolos, miniatura e alta carga. Envie o modelo.'],
+  'automacao/fusos-de-esferas-hiwin': ['Fusos de esferas HIWIN em SP | Jund-Rol', 'Fusos de esferas HIWIN laminados e retificados para todo o estado de São Paulo, para alta carga e alta velocidade. Consulte preço.'],
+  'automacao/robos-industriais-hiwin': ['Robôs industriais HIWIN em SP | Jund-Rol', 'Robôs HIWIN para todo o estado de São Paulo: articulados de 6 eixos, SCARA e delta para montagem, manipulação e paletização.']
+};
+for (const [slug, [title, desc]] of Object.entries(PAGINAS)) {
+  if (title.length > 60 || desc.length > 155) throw new Error('SEO: título/descrição longos em ' + slug + ` (${title.length}/${desc.length})`);
+  const f = `dist/${slug}/index.html`;
+  if (!fs.existsSync(f)) continue;
+  let h = fs.readFileSync(f, 'utf8');
+  h = h.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*"/g, `$1${esc(title)}"`)
+    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*"/g, `$1${esc(desc)}"`);
+  fs.writeFileSync(f, h);
+}
+
 // ---------- checks ----------
 const left = walk('dist').filter(f => /\.(html|xml|txt)$/.test(f) && /jundrol-rolamentos\.vercel\.app/.test(fs.readFileSync(f, 'utf8')));
 if (left.length) throw new Error('SEO: old host still in ' + left.slice(0, 5).join(', '));
