@@ -13,4 +13,5 @@ node news-menu.mjs
 node precisao.mjs
 node atendimento.mjs
 node aviso.mjs
+node analytics.mjs
 node seo.mjs
