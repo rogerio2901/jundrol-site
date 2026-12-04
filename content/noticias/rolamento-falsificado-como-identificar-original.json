@@ -1,0 +1,94 @@
+{
+  "slug": "rolamento-falsificado-como-identificar-original",
+  "title": "Rolamento falsificado: a peça barata que pode parar sua linha",
+  "seoTitle": "Rolamento falsificado: riscos e como identificar o original",
+  "description": "Rolamentos falsificados imitam até a embalagem e causam falhas precoces. Veja por onde eles entram na empresa e como confirmar se a peça é original.",
+  "lead": "As cópias chegam com a mesma marcação e a mesma caixa do original. Saiba por onde elas entram nas empresas e o que compradores, engenheiros e a equipe de manutenção podem fazer para barrá-las.",
+  "date": "2026-12-04",
+  "author": "Redação Jund-Rol",
+  "category": "Qualidade e procedência",
+  "tags": [
+    "Rolamentos",
+    "Falsificação",
+    "Compras",
+    "Manutenção"
+  ],
+  "image": "assets/noticias/rolamento-falsificado-capa.png",
+  "alt": "Ilustração de rolamento de esferas com o título A peça barata que pode parar sua linha",
+  "caption": "Arte: Jund-Rol.",
+  "intro": "Numa planta da indústria petroquímica, um equipamento recém-colocado em operação precisou ser desligado às pressas depois de apenas dois dias. A causa estava num rolamento que falhou muito antes do esperado. Num laboratório da Universidade de Dortmund, na Alemanha, um motor de 5 kW que acionava um sistema de destilação começou a bater alto. Os técnicos da NSK chamados para investigar encontraram rolamentos falsificados.",
+  "introMore": [
+    "Os dois episódios foram relatados pela revista norte-americana *Machine Design* e ajudam a explicar por que os grandes fabricantes tratam a falsificação de rolamentos como problema de segurança, e não só de mercado. \"Rolamentos falsificados representam um risco significativo de segurança para os usuários e para a operação deles\", disse Alrik Danielson, então presidente da SKF e da World Bearing Association (WBA), entidade que reúne as associações de fabricantes do Japão, da Europa e dos Estados Unidos."
+  ],
+  "sections": [
+    {
+      "heading": "Igual por fora",
+      "paragraphs": [
+        "Quem trabalha com manutenção sabe que olhar a peça não basta. A própria Timken admite, em sua página sobre o tema, que \"nem sempre é fácil detectar um rolamento falso\", porque as cópias podem parecer produtos originais e a embalagem \"muitas vezes é uma cópia exata\".",
+        "A diferença está no que não aparece. Segundo a NSK, os falsificados costumam sair de fornecedores em países com mão de obra barata e pouca proteção à propriedade intelectual, feitos com materiais de qualidade inferior e embalados para imitar a caixa do fabricante. Na prática, o anel pode trazer a referência certa gravada, enquanto o aço, o tratamento térmico, a precisão de usinagem, a folga interna, a vedação ou a graxa ficam longe da especificação. Nada disso se vê na bancada. Aparece depois, em vibração, temperatura alta e falha precoce.",
+        "A NSK lembra também que há aplicações em que o risco vai além do prejuízo, como em aviões, trens e equipamentos médicos."
+      ],
+      "figure": {
+        "image": "assets/noticias/rolamento-original-x-falsificado.png",
+        "alt": "Comparação lado a lado de dois rolamentos de rolos cilíndricos com gaiola de latão, um original e um falsificado",
+        "caption": "Rolamento original e falsificado lado a lado: acabamento e gaiola denunciam a cópia. Foto: NSK."
+      }
+    },
+    {
+      "heading": "A conta que não fecha",
+      "paragraphs": [
+        "Para o comprador, uma oferta bem abaixo do preço de mercado é tentadora, ainda mais com meta de redução de custos. Só que o rolamento é quase sempre o item mais barato do conjunto em que ele trabalha. Quando falha antes da hora, leva junto horas da equipe de manutenção, vedações e lubrificante, às vezes o eixo ou o alojamento, e, principalmente, a produção que deixou de sair enquanto a máquina estava parada. Peça sem procedência também não tem garantia nem suporte técnico do fabricante, o que deixa a empresa sozinha na hora de analisar a falha.",
+        "Em equipamento crítico, uma única parada não programada pode custar mais do que o estoque inteiro de rolamentos daquela máquina. É nesse ponto que a economia na compra deixa de fazer sentido."
+      ]
+    },
+    {
+      "heading": "Ninguém compra sabendo",
+      "paragraphs": [
+        "\"Produtos industriais falsificados, como rolamentos, não são comprados intencionalmente pelos clientes\", afirmou Tina Åström, diretora de Proteção de Marca da SKF, à *Machine Design*. Por isso, segundo ela, a melhor arma ainda é informação.",
+        "A NSK aponta dois caminhos principais de entrada. O mais óbvio é a compra feita fora dos canais autorizados, atraída por preço ou prazo. O outro costuma passar despercebido: oficinas que reformam motores elétricos, bombas, redutores e ventiladores podem aplicar rolamentos falsificados no reparo. O equipamento volta para a planta pintado e testado, e ninguém fica sabendo o que foi montado lá dentro. Para engenheiros e gestores de manutenção, qualificar esses prestadores e exigir nota fiscal e procedência das peças aplicadas é tão importante quanto controlar as próprias compras."
+      ],
+      "figure": {
+        "image": "assets/noticias/apreensao-rolamentos-falsificados.png",
+        "alt": "Agentes de alfândega inspecionam caixas de rolamentos falsificados apreendidos em um armazém",
+        "caption": "Agentes de alfândega inspecionam carga de rolamentos falsificados apreendida. Foto: World Bearing Association."
+      }
+    },
+    {
+      "heading": "Como confirmar a procedência",
+      "paragraphs": [
+        "A recomendação que se repete em todos os fabricantes é a mais simples: comprar direto da fábrica ou de um distribuidor autorizado. As principais marcas publicam a lista dos seus distribuidores no próprio site, e uma consulta rápida antes de fechar o pedido evita dor de cabeça.",
+        "Para quem recebe o material, existe uma ferramenta gratuita que pouca gente usa. Desde 2020, a WBA oferece o aplicativo WBA Bearing Authenticator, para Android e iOS. Basta escanear o QR Code ou o código DataMatrix da etiqueta da caixa, e o aplicativo consulta a base de dados do fabricante. Se a tela fica verde, o código é válido e está registrado. Amarelo indica um código válido que já foi consultado vezes demais, sinal de que pode ter sido copiado, e pede contato com o fabricante. Vermelho significa código inválido e suspeita de falsificação. Participam do sistema JTEKT (Koyo), NACHI, NTN, NSK, Schaeffler, SKF e Timken.",
+        "Incluir essa leitura na rotina do recebimento custa poucos segundos por caixa. Embalagem amassada ou reaproveitada, impressão borrada, etiqueta sem código ou diferença entre a referência da caixa e a gravada no rolamento são motivos para separar o lote e consultar o fabricante antes de qualquer montagem. Preço muito abaixo do mercado e pronta entrega de itens que normalmente têm prazo longo também merecem desconfiança. Na dúvida, os fabricantes analisam amostras suspeitas, e isso sai bem mais barato do que descobrir o problema com a máquina rodando."
+      ],
+      "figure": {
+        "image": "assets/noticias/rolamento-falsificado-checklist.png",
+        "alt": "Checklist com quatro passos para confirmar se o rolamento é original",
+        "caption": "Checklist de recebimento: quatro passos antes de montar o rolamento."
+      }
+    },
+    {
+      "heading": "O começo do trabalho",
+      "paragraphs": [
+        "Procedência garantida não resolve tudo. Um rolamento original também falha cedo se for mal especificado, armazenado de qualquer jeito ou montado sem a ferramenta e o ajuste corretos. Mas é o ponto de partida. Sem ele, nenhum cuidado de montagem ou lubrificação vai compensar uma peça que já saiu da fábrica errada."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "OEM Off-Highway, \"World Bearing Association Releases New App to Identify Counterfeit Bearings\", 22/12/2020",
+      "url": "https://www.oemoffhighway.com/drivetrains/hardware/bearings/news/21207676/world-bearing-association-releases-new-app-to-identify-counterfeit-bearings"
+    },
+    {
+      "label": "Timken, \"How to Ensure the Bearings You Purchase Are Authentic\"",
+      "url": "https://www.timken.com/authentic-bearings/"
+    },
+    {
+      "label": "NSK Europe, \"Are you buying and receiving genuine NSK products?\"",
+      "url": "https://nskeurope.com/en/company/quality.html"
+    },
+    {
+      "label": "Machine Design, \"The Dangers of Fake Bearings\", 07/04/2017",
+      "url": "https://www.machinedesign.com/mechanical-motion-systems/article/21835371/the-dangers-of-fake-bearings"
+    }
+  ]
+}
