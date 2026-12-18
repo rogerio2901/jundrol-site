@@ -16,7 +16,8 @@ O `build.sh` roda, nesta ordem:
 3. `catalog-index.mjs` (índice de busca dos catálogos PDF; usa o cache em `content/catalog-cache/`)
 4. `build.mjs` (gera as páginas)
 5. `news.mjs` e `news-menu.mjs` (notícias em `content/noticias/`)
-6. `seo.mjs` (**sempre por último**: canonical para jundrol.com.br, sitemap, etc.)
+6. `seo.mjs` (canonical para jundrol.com.br, sitemap, títulos e descrições)
+7. `geo.mjs` (**sempre por último**: robots.txt e dados estruturados JSON-LD; só mexe no `<head>`)
 
 Para rodar localmente (Node 22 ou 24):
 

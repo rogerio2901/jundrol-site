@@ -15,3 +15,4 @@ node atendimento.mjs
 node aviso.mjs
 node analytics.mjs
 node seo.mjs
+node geo.mjs

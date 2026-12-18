@@ -13,7 +13,12 @@ if (!/^G-[A-Z0-9]{6,12}$/.test(id)) throw Error('analytics.json: ID do GA4 invá
 
 // Loaded async, never blocks the page. Conversion events come from app.js (jundrol:conversion);
 // links outside app.js's reach still carry data-track, handled by the same listener in app.js.
-const tag = `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}');document.addEventListener('jundrol:conversion',function(e){var d=e.detail||{};if(d.event)gtag('event',d.event,{page_path:d.page||location.pathname,link_location:d.location||''})});</script>`;
+// Visitas que chegam de buscadores com IA (ChatGPT, Gemini, Perplexity, Copilot, Claude etc.): evento ai_referral
+// com o parâmetro ai_source. Usa só o endereço de origem (referrer) ou o utm_source que essas ferramentas já colocam
+// no link (só na página de entrada); não cria cookie novo nem coleta dado pessoal. A origem continua aparecendo também em Aquisição de tráfego.
+const AI_HOSTS = 'chatgpt.com|chat.openai.com|openai.com|gemini.google.com|bard.google.com|perplexity.ai|copilot.microsoft.com|edgeservices.bing.com|claude.ai|deepseek.com|grok.com|meta.ai|you.com|phind.com';
+const AI = `try{var r=document.referrer?new URL(document.referrer).hostname.replace(/^www\\./,''):'',s=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase(),m=/(^|\\.)(${AI_HOSTS.replace(/\./g, '\\.')})$/,a=m.test(r)?r:(m.test(s)?s:'');if(a)gtag('event','ai_referral',{ai_source:a})}catch(e){}`;
+const tag = `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}');${AI}document.addEventListener('jundrol:conversion',function(e){var d=e.detail||{};if(d.event)gtag('event',d.event,{page_path:d.page||location.pathname,link_location:d.location||''})});</script>`;
 
 let n = 0;
 (function walk(dir) {
