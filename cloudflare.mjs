@@ -1,7 +1,8 @@
 // Ajustes para publicar no Cloudflare Pages. Roda depois do build.sh (que termina com seo.mjs).
 // 1. O Cloudflare Pages não aceita arquivos acima de 25 MiB. Os PDFs grandes têm uma versão
 //    comprimida (mesmas páginas e mesmo texto) em cloudflare/, que substitui a original em dist/.
-// 2. Gera dist/_headers com os mesmos cabeçalhos que o vercel.json usava.
+// 2. Gera dist/_headers com os mesmos cabeçalhos que o vercel.json usava, mais noindex nos endereços
+//    *.pages.dev (cópias do site para teste), para o Google indexar só jundrol.com.br.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -27,6 +28,10 @@ fs.writeFileSync(path.join(OUT, '_headers'), `/assets/*
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
 `);
 
 // Confere os limites do plano grátis antes de publicar.
