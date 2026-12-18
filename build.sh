@@ -14,5 +14,6 @@ node precisao.mjs
 node atendimento.mjs
 node aviso.mjs
 node analytics.mjs
+node local.mjs
 node seo.mjs
 node geo.mjs
