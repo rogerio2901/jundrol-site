@@ -19,7 +19,7 @@ const EMPRESA = {
   '@id': ORG,
   name: 'Jund-Rol Rolamentos',
   alternateName: ['JUND-ROL', 'Jund-Rol'],
-  // legalName: razão social, preencher quando confirmada (CNPJ).
+  legalName: 'JUND-ROL ROLAMENTOS E SUPRIMENTOS INDUSTRIAIS LTDA', // confirmada por Rogerio em 2026-12-18
   url: ORIGIN + '/',
   logo: { '@type': 'ImageObject', '@id': ORIGIN + '/#logo', url: ORIGIN + '/assets/logo.png', width: 157, height: 76, caption: 'Jund-Rol Rolamentos' },
   image: [ORIGIN + '/assets/empresa.webp', ORIGIN + '/assets/og-jundrol.png'],
